@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Your Idea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0a0b11; --void-2:#141621; --edge:rgba(255,255,255,.11);
+  --text:#eef0f7; --soft:rgba(238,240,247,.55);
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;
+  --ui:'Inter',system-ui,-apple-system,sans-serif;
+  --world:#0a0b11;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--ui);background:var(--void);color:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s cubic-bezier(.4,0,.2,1)}
+body.world{background:var(--world)}
+.wrap{max-width:560px;margin:0 auto;padding:24px 18px 44px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.screen{display:none}
+.screen.on{display:block;animation:rise .42s cubic-bezier(.2,.7,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(1.95rem,9vw,2.8rem);line-height:1;letter-spacing:-.035em;margin-bottom:15px}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.42rem,6.2vw,1.9rem);line-height:1.06;letter-spacing:-.03em;margin-bottom:13px}
+h3{font-family:var(--disp);font-weight:600;font-size:1.03rem;letter-spacing:-.015em;margin-bottom:7px}
+p{margin-bottom:13px;font-size:.96rem}
+.dim{color:var(--soft)}
+.sm{font-size:.88rem}
+
+label{display:block;font-size:.66rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+select,textarea{width:100%;font-family:var(--ui);font-size:1rem;color:var(--text);background:rgba(255,255,255,.05);border:1.5px solid var(--edge);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+select option{background:#141621;color:var(--text)}
+textarea{resize:none;line-height:1.5}
+select:focus,textarea:focus{outline:none;border-color:var(--text)}
+.btn{font-family:var(--ui);font-weight:600;font-size:.97rem;background:var(--text);color:var(--void);border:none;padding:17px 28px;cursor:pointer;width:100%;border-radius:100px;transition:transform .15s,opacity .18s}
+.btn:hover{opacity:.9}.btn:active{transform:scale(.98)}
+.btn.inv{background:rgba(0,0,0,.26);color:#fff}
+.btn:focus-visible,.opt:focus-visible,select:focus-visible,textarea:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+.err{color:#ff6b6b;font-size:.86rem;margin:-8px 0 14px;display:none}
+.err.on{display:block}
+
+.veil{position:fixed;inset:0;background:rgba(4,5,9,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:22px;z-index:50}
+.veil.on{display:flex;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{background:#161824;border:1.5px solid rgba(255,255,255,.14);border-radius:24px;padding:26px 22px 22px;max-width:420px;width:100%;animation:pop .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--edge)}
+.hdr .l{font-size:.66rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
+.pips{display:flex;gap:5px}
+.pip{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16)}
+.pip.on{background:var(--text)}
+
+.who{display:block;width:100%;text-align:left;background:rgba(255,255,255,.045);border:1.5px solid var(--edge);border-radius:18px;padding:15px 16px;margin-bottom:9px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.who:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.who .top{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:.84rem;color:#0a0b11}
+.who .nm{font-family:var(--disp);font-weight:700;font-size:1.04rem;letter-spacing:-.015em;color:var(--text)}
+.who .st{font-size:.87rem;color:var(--soft);line-height:1.4}
+
+.scene{font-family:var(--disp);font-weight:600;font-size:clamp(1.14rem,5vw,1.42rem);line-height:1.3;letter-spacing:-.022em;margin-bottom:22px}
+.ask{font-family:var(--disp);font-weight:800;font-size:1.06rem;letter-spacing:-.015em;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;font-family:var(--ui);font-size:.95rem;font-weight:500;line-height:1.42;color:var(--text);background:rgba(255,255,255,.045);border:1.5px solid var(--edge);padding:15px 17px;margin-bottom:9px;border-radius:18px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.opt:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.tag{display:inline-block;font-size:.61rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-top:8px}
+
+.resp{border-left:3px solid rgba(255,255,255,.5);padding:2px 0 2px 16px;margin:18px 0 20px}
+.resp .l{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+.resp .t{font-family:var(--disp);font-weight:600;font-size:clamp(1.1rem,4.8vw,1.3rem);line-height:1.32;letter-spacing:-.02em;color:#fff}
+.shift{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.22);border-radius:16px;padding:14px 16px}
+.shift .n{font-family:var(--disp);font-weight:700;font-size:.95rem;color:#fff;flex-shrink:0}
+.shift .v{flex:1;font-size:.86rem;color:rgba(255,255,255,.85);line-height:1.35}
+
+.board{border:1.5px solid var(--edge);border-radius:20px;padding:18px;margin-bottom:12px}
+.brow{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.brow:last-child{margin-bottom:0}
+.bnm{width:70px;flex-shrink:0;font-size:.86rem;font-weight:600}
+.btr{flex:1;height:8px;background:rgba(255,255,255,.09);border-radius:5px;overflow:hidden}
+.btr i{display:block;height:100%;border-radius:5px;transition:width .6s cubic-bezier(.2,.8,.3,1)}
+.bst{width:104px;text-align:right;font-size:.73rem;color:var(--soft);flex-shrink:0;line-height:1.25}
+.stat{display:flex;gap:20px;margin-bottom:16px}
+.stat div{flex:1}
+.stat b{font-family:var(--disp);font-weight:800;font-size:2.1rem;line-height:1;letter-spacing:-.035em;display:block}
+.stat small{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:block;margin-top:7px}
+
+.pull{font-family:var(--disp);font-weight:600;font-size:clamp(1.1rem,4.7vw,1.32rem);line-height:1.28;letter-spacing:-.02em;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:22px 0;margin:20px 0}
+.quote{border-left:3px solid;padding:3px 0 3px 15px;margin-bottom:16px}
+.quote .q{font-size:.96rem;line-height:1.46;margin-bottom:6px}
+.quote .a{font-size:.71rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--soft)}
+.note{border:1.5px solid var(--edge);border-radius:20px;padding:18px;margin-bottom:12px}
+.res{border-left:3px solid;padding:3px 0 3px 15px;margin-bottom:16px}
+.res .lab{font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.res .nm{font-family:var(--disp);font-weight:800;font-size:1.4rem;line-height:1.06;letter-spacing:-.028em;margin-bottom:7px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-h">
+  <div class="card">
+    <h2 id="veil-h">You can't make any of them do anything.</h2>
+    <p class="sm dim">No title, no marks, no punishment. Everything that moves here moves because you picked the right thing to say to that person, in that week.</p>
+    <p class="sm dim">Each of the four responds to something different. Only one of them responds to the style you go to first, and nothing on screen will tell you which is which.</p>
+    <button class="btn" onclick="closeVeil()" style="margin-top:8px">Got it</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section class="screen on" id="s-entry">
+  <div class="eyebrow">Grade 11 · Leading with influence</div>
+  <h1>Now try it on four people who don't work for you.</h1>
+  <p class="dim">Straight off your result from the last activity.</p>
+  <label for="i-first">I go to this one first</label>
+  <select id="i-first"></select>
+  <label for="i-blind">My blind spot</label>
+  <select id="i-blind"></select>
+  <div class="err" id="e-entry">Pick two different ones.</div>
+  <button class="btn" onclick="goBrief()">Next</button>
+</section>
+
+<section class="screen" id="s-brief">
+  <div class="eyebrow">Three weeks ago</div>
+  <h2>You said the school should put on a showcase night.</h2>
+  <p>Music, dance, poetry, whatever people actually do. R30 at the door. Four people said they were in. The hall is booked for the 22nd.</p>
+  <p>That was three weeks ago. Since then, almost everything that has been done has been done by one person.</p>
+  <button class="btn" onclick="show('s-cast')">Meet them</button>
+</section>
+
+<section class="screen" id="s-cast">
+  <div class="eyebrow">Your four</div>
+  <div id="cast"></div>
+  <p class="dim sm" style="margin-top:14px">Three weeks. Three moves a week. Nine in total, and there are five people you could spend them on.</p>
+  <button class="btn" onclick="openVeil()">Week one</button>
+</section>
+
+<section class="screen" id="s-target">
+  <div class="hdr"><div class="l" id="h-week"></div><div class="pips" id="h-pips"></div></div>
+  <div class="ask" style="margin-bottom:16px">Who are you going to?</div>
+  <div id="targets"></div>
+</section>
+
+<section class="screen" id="s-scene">
+  <div class="hdr"><div class="l" id="h-week2"></div><div class="pips" id="h-pips2"></div></div>
+  <div class="eyebrow" id="h-who"></div>
+  <div class="scene" id="scene-text"></div>
+  <div class="ask">What do you say?</div>
+  <div id="scene-opts"></div>
+</section>
+
+<section class="screen" id="s-resp">
+  <div id="resp-body"></div>
+  <button class="btn inv" onclick="afterResp()" id="r-btn" style="margin-top:20px">Next</button>
+</section>
+
+<section class="screen" id="s-week">
+  <div class="eyebrow" id="w-lab"></div>
+  <h2 id="w-head"></h2>
+  <div id="w-body"></div>
+  <button class="btn" onclick="nextWeek()" id="w-btn">Next week</button>
+</section>
+
+<section class="screen" id="s-night">
+  <div class="eyebrow">The 22nd</div>
+  <div id="night-body"></div>
+  <button class="btn" onclick="show('s-report')">What they said afterwards</button>
+</section>
+
+<section class="screen" id="s-report">
+  <div class="eyebrow">Afterwards</div>
+  <div id="report-body"></div>
+  <button class="btn" onclick="show('s-growth')">One last thing</button>
+</section>
+
+<section class="screen" id="s-growth">
+  <div class="eyebrow">Your growth zone</div>
+  <div id="growth-body"></div>
+  <label for="i-grow">Finish the sentence</label>
+  <textarea id="i-grow" rows="3" maxlength="170" placeholder="notice when somebody needs me to ask instead of tell"></textarea>
+  <div class="err" id="e-grow">Finish the sentence properly.</div>
+  <button class="btn" onclick="goFin()">Finish</button>
+</section>
+
+<section class="screen" id="s-fin">
+  <div class="eyebrow">Finished</div>
+  <div id="fin-body"></div>
+  <p class="dim" style="margin-top:18px">Click Done on the top right of your screen to continue.</p>
+</section>
+
+</div>
+
+<script>
+/* 15 scenes. 5 targets x 3 weeks. Six spoken options each. */
+var SCENES = {
+
+thabo: [
+ { scene:"You find Thabo at break. Before you say anything he says \u201cI know, I know, I'm on it, I promise.\u201d He looks like he means it. He said exactly this last week.",
+   opts:{
+    commanding:"Friday, second break, you show me the running order. I'll be at the hall.",
+    visionary:"You know what this could actually be, hey. People are going to come.",
+    affiliative:"Forget the running order a second. How are you doing?",
+    democratic:"What would actually make this easier for you?",
+    pacesetting:"Don't stress. I'll draft it tonight and you can check it.",
+    coaching:"Come sit with me Thursday. We'll do the first half together." } },
+
+ { scene:"Second week. Thabo has apologised twice. Today it's \u201cmy aunt was sick, I swear I'll do it,\u201d and you have no idea if that's true, and you feel bad for wondering.",
+   opts:{
+    commanding:"I'm not asking again. Tomorrow first break, or it goes to someone else.",
+    visionary:"Sixteen days. That hall is going to be full and you're part of why.",
+    affiliative:"Is something actually going on at home? You can tell me.",
+    democratic:"Say it in front of everyone on Thursday. Whatever you can honestly commit to.",
+    pacesetting:"Don't worry about it. I did it Sunday.",
+    coaching:"You've never done one of these, hey. Sit down now, we'll knock it out." } },
+
+ { scene:"Six days. Thabo is still here, still saying yes, still looking at you like he is waiting to be told exactly what to do.",
+   opts:{
+    commanding:"Door. Six till seven. That's your job and that's all of it.",
+    visionary:"Six days and you're going to be standing in a full hall.",
+    affiliative:"You've had a rough term, hey. I've noticed.",
+    democratic:"What do you actually want to do on the night? Your call.",
+    pacesetting:"I've covered your bits already. Just pitch up.",
+    coaching:"Come do setup with me on Saturday. Then you'll know how for next time." } }
+],
+
+adam: [
+ { scene:"Adam has done four things this week that nobody asked him to do. He sends them one at a time, late at night, with no message attached. You thank him. He sends a thumbs up.",
+   opts:{
+    commanding:"Adam, stop. The poster goes to Thabo. I'm deciding that now.",
+    visionary:"Everything you've sent is the reason this is going to work.",
+    affiliative:"Nothing about the showcase. How are you actually doing?",
+    democratic:"Can we get everyone in a room and split this properly?",
+    pacesetting:"I'll match you. I'm doing the programme tonight.",
+    coaching:"Show me how you did the budget. I want to be able to do it too." } },
+
+ { scene:"Adam looks wrecked. When you offered to take the venue booking off him he said \u201cno it's fine, I've already started it,\u201d and there was something in how he said it.",
+   opts:{
+    commanding:"Give me the venue file. That one isn't a request.",
+    visionary:"This whole thing exists because of you. Twelve days left.",
+    affiliative:"Sit down. Not about the showcase. How are you?",
+    democratic:"Thursday we split the list as a group. You don't get to volunteer.",
+    pacesetting:"I'll take sound and seating. Watch me clear both tonight.",
+    coaching:"Teach me the venue stuff so I can carry some of it." } },
+
+ { scene:"Six days out and Adam has stopped sending things at midnight. You genuinely can't tell whether that's a good sign.",
+   opts:{
+    commanding:"You're not doing setup. Go home Friday, that's an instruction.",
+    visionary:"Six days. You built this. I want you to actually see it happen.",
+    affiliative:"You've been quiet. Are you alright, honestly?",
+    democratic:"What do you want your job to be on the night? You choose first.",
+    pacesetting:"I'll be there from five. I'll do whatever's left.",
+    coaching:"Whoever runs this next year is going to need you to show them how." } }
+],
+
+tamsyn: [
+ { scene:"Tamsyn has been at every meeting and spoken at none of them. Today she started to say something, stopped, and said \u201cno, it's fine.\u201d Then she went back to her phone.",
+   opts:{
+    commanding:"Tamsyn, you're on tickets. I need numbers by Friday.",
+    visionary:"I want this to be the thing people remember from this year.",
+    affiliative:"You good? You've been quiet.",
+    democratic:"Everyone's giving one idea on Thursday. Tamsyn, you can go first.",
+    pacesetting:"Watch how I pitch it to the Grade 10s, then you try.",
+    coaching:"Walk with me after school. I want to hear what you actually think." } },
+
+ { scene:"You've noticed Tamsyn has written half a page of notes and shown them to nobody. When you catch her eye she closes the book.",
+   opts:{
+    commanding:"You're presenting on Thursday. I've put you on the agenda.",
+    visionary:"This could be the best night of the year and I don't think you know how good your stuff is.",
+    affiliative:"You alright? You always say you're fine.",
+    democratic:"Thursday, everyone brings one idea to the room. Everyone means everyone.",
+    pacesetting:"I'll present the concept. I'll say where it came from.",
+    coaching:"We're going to practise it. Just me, no room. Say it out loud once." } },
+
+ { scene:"The programme goes to print tomorrow. Whatever is not in it by tonight is not happening.",
+   opts:{
+    commanding:"You're in the second half. Fifteen minutes. It's already typed.",
+    visionary:"In six days there'll be two hundred people in there. Yours should be in it.",
+    affiliative:"Whatever you decide is fine with me. I just don't want you to regret it.",
+    democratic:"Last call in the group tonight. Say yours out loud and we'll all decide.",
+    pacesetting:"I've drafted it the way I'd do it. Tell me if that's wrong.",
+    coaching:"Come through at four and we'll get it down on paper together." } }
+],
+
+zinhle: [
+ { scene:"You scroll up. Three weeks ago Zinhle sent \u201cI'm in!!\u201d with three emojis. Nothing since. She's read every message in that group and sent none.",
+   opts:{
+    commanding:"Zinhle, I need to know by Friday. In or out.",
+    visionary:"We're actually doing this. 22nd. The hall is booked.",
+    affiliative:"Hey. Nothing about the showcase. Just checking you're okay.",
+    democratic:"We're voting on the date tonight, I need your vote.",
+    pacesetting:"Here's everything we've done so far so you can catch up.",
+    coaching:"Whenever you want, I'll help you work out your piece. No rush at all." } },
+
+ { scene:"Somebody says they saw Zinhle at school but she left early again. You've sent two messages. Both read. Neither answered.",
+   opts:{
+    commanding:"I have to close the programme. I need an answer today.",
+    visionary:"Two weeks. It's real, and there's still a slot with your name on it.",
+    affiliative:"Saw this and thought of you. That's all, no reply needed.",
+    democratic:"Group's deciding the running order tonight. Wanted your say in it.",
+    pacesetting:"Forty tickets gone already. Look at this.",
+    coaching:"If you ever want to do something, I'll sit and work it out with you." } },
+
+ { scene:"Six days. Her name is still on the list you made three weeks ago, and you haven't been able to bring yourself to take it off.",
+   opts:{
+    commanding:"Last chance. I'm printing tomorrow. Yes or no.",
+    visionary:"Six days. I'd rather you were in it, but either way come and watch.",
+    affiliative:"No pressure about any of it. Just, it'd be good to see you.",
+    democratic:"Everyone's picking their slot tonight. Yours is still open if you want it.",
+    pacesetting:"Everything's basically done. You wouldn't have to do much.",
+    coaching:"Even five minutes. I'd help you put it together this week." } }
+],
+
+group: [
+ { scene:"The group chat has nine messages in it today. All nine are Adam. Everyone has read them. Nobody has replied.",
+   opts:{
+    commanding:"Right. Thabo, running order. Tamsyn, tickets. Adam, venue. Done.",
+    visionary:"22nd. Full hall, R30 a head, our own thing. That's what we're doing.",
+    affiliative:"Meeting Thursday, but no work. I just want to see everyone.",
+    democratic:"Thursday, everyone comes, and we decide the big stuff together.",
+    pacesetting:"I've done the poster. That's the level we're going for.",
+    coaching:"Anyone who's never done this, come find me. I'll take you through it." } },
+
+ { scene:"Twelve days. Half this group is doing everything and half is doing nothing, and every single person knows which half they're in.",
+   opts:{
+    commanding:"New plan. I'm assigning everything tonight and nobody argues.",
+    visionary:"Twelve days. Let me tell you what I can actually see happening that night.",
+    affiliative:"Thursday, no agenda. Chips, music, we just sit.",
+    democratic:"Thursday everyone says what they can honestly do. Then we split it.",
+    pacesetting:"Tickets, flyer and sound list are done. That's the pace we're at now.",
+    coaching:"Pair up. Whoever's done this before takes whoever hasn't." } },
+
+ { scene:"Six days. Everything that is not done by now is probably not getting done, and the room knows it.",
+   opts:{
+    commanding:"I'm calling it. Here's the final list. No more discussion.",
+    visionary:"Six days. Whatever happens, we made a thing that didn't exist.",
+    affiliative:"Before we do anything. Is everyone okay? Genuinely.",
+    democratic:"What are we cutting? Say it now and we decide together.",
+    pacesetting:"I'm at the hall from four every day this week. Come if you can.",
+    coaching:"Whatever you're unsure about, ask now. I'd rather teach it than fix it." } }
+]
+};
+
+/* ============================================================
+   YOUR IDEA · Grade 11 · Leading with influence
+   Sequel to "What Kind of Leader Are You".
+   Each of the four responds to a different style. That rule is
+   stated to the scholar upfront, so the app never claims to have
+   measured anybody. It only reports what happened.
+   ============================================================ */
+
+var STYLES = {
+  commanding:  { name:"Commanding",  lit:"#FF5C5C", bg:"#A81E24" },
+  visionary:   { name:"Visionary",   lit:"#8B7BFF", bg:"#4A31C7" },
+  affiliative: { name:"Affiliative", lit:"#2ED6A0", bg:"#0B6B4E" },
+  democratic:  { name:"Democratic",  lit:"#4FA3FF", bg:"#134E86" },
+  pacesetting: { name:"Pacesetting", lit:"#FFA24C", bg:"#A8500C" },
+  coaching:    { name:"Coaching",    lit:"#FF7BC2", bg:"#8C2F66" }
+};
+var SORDER = ["commanding","visionary","affiliative","democratic","pacesetting","coaching"];
+
+var CAST = {
+  thabo:  { name:"Thabo",  lit:"#FFC46B", mo:0, wa:2,
+    blurb:"Says yes to everything. Has delivered nothing. Is genuinely sorry every single time." },
+  adam:   { name:"Adam",   lit:"#7FE0C0", mo:4, wa:1,
+    blurb:"Doing all of it, alone, and won't hand anything over. He's the reason it still exists." },
+  tamsyn: { name:"Tamsyn", lit:"#9DB8FF", mo:1, wa:2,
+    blurb:"Has the best idea in the group. Has never said it out loud in a room with people in it." },
+  zinhle: { name:"Zinhle", lit:"#E79BC8", mo:0, wa:0,
+    blurb:"Said yes three weeks ago and hasn't replied since. Something is going on at home." }
+};
+var CORDER = ["thabo","adam","tamsyn","zinhle"];
+
+/* what each thing you say actually does */
+var RESP = {
+ thabo:{
+  commanding:  {mo:2,wa:0,bz:1,t:"He writes it down in front of you. On Thursday it's actually done, for the first time."},
+  coaching:    {mo:1,wa:1,bz:0,t:"Turns out he's never built a running order and was too embarrassed to say so. You do the first half with him."},
+  visionary:   {mo:1,wa:1,bz:1,t:"He's fired up. He tells three people about it that night. By Thursday it's gone quiet again."},
+  affiliative: {mo:0,wa:1,bz:0,t:"He apologises properly, and means every word. You come away feeling much better. Nothing has moved."},
+  democratic:  {mo:0,wa:0,bz:0,t:"He agrees with every single thing that's said. Nothing arrives afterwards."},
+  pacesetting: {mo:-1,wa:1,bz:1,t:"He tells you that you're a legend. He doesn't pick up the next thing either."}
+ },
+ adam:{
+  affiliative: {mo:0,wa:2,bz:0,t:"He talks for ten minutes without stopping. Something goes out of his shoulders while he does it."},
+  democratic:  {mo:0,wa:1,bz:1,t:"The list gets split in front of him. He lets two things go, which is two more than he'd have given you."},
+  coaching:    {mo:0,wa:0,bz:0,t:"He doesn't want to be taught anything. He wants somebody to notice."},
+  visionary:   {mo:0,wa:-1,bz:0,t:"He already knows why. He's been the only one acting like it for three weeks."},
+  commanding:  {mo:1,wa:-2,bz:1,t:"What he hears is that you don't think he's coping. He hands it over and stops offering."},
+  pacesetting: {mo:1,wa:-2,bz:1,t:"He speeds up to stay ahead of you. That was never the problem."}
+ },
+ tamsyn:{
+  coaching:    {mo:1,wa:2,bz:0,f:"open",t:"Twenty minutes in, with nothing else going on, she tells you the idea. It's better than anything in the plan."},
+  democratic:  {mo:1,wa:1,bz:0,t:"She says whatever you decide is fine. You can see her not saying the other thing."},
+  visionary:   {mo:1,wa:0,bz:1,t:"She likes it. She nods a lot. She still doesn't say her thing."},
+  affiliative: {mo:0,wa:1,bz:0,t:"She says she's fine. She's always fine."},
+  commanding:  {mo:1,wa:-1,bz:1,t:"She does it exactly right and says nothing else for the rest of the week."},
+  pacesetting: {mo:0,wa:-1,bz:1,t:"She watches you do it brilliantly and quietly decides her idea was probably stupid."}
+ },
+ zinhle:{
+  affiliative: {mo:0,wa:2,bz:0,t:"She replies. It's the first thing she's sent in three weeks, and it's four words long."},
+  coaching:    {mo:0,wa:1,bz:0,t:"She says thanks. She doesn't say yes, but she doesn't say no either."},
+  visionary:   {mo:0,wa:0,bz:0,t:"Seen. Nothing."},
+  democratic:  {mo:0,wa:-1,bz:0,t:"She doesn't vote. Now there's one more thing she hasn't done, on top of everything else."},
+  commanding:  {mo:0,wa:-2,bz:0,t:"She reads it and doesn't reply. You've made yourself one more person who wants something from her."},
+  pacesetting: {mo:0,wa:-1,bz:0,t:"She sees how far ahead everyone is and gets further away."}
+ },
+ group:{
+  visionary:   {mo:1,wa:0,bz:3,t:"The chat wakes up. Two people put it on their stories that night."},
+  democratic:  {mo:0,wa:1,bz:2,t:"It takes an hour, and everyone leaves having agreed to something they chose themselves."},
+  affiliative: {mo:0,wa:1,bz:0,t:"It's a good hour. Nothing gets decided."},
+  commanding:  {mo:1,wa:-1,bz:2,t:"Things move. Nobody says much."},
+  pacesetting: {mo:1,wa:-1,bz:1,t:"Two people quietly stop volunteering for things."},
+  coaching:    {mo:0,wa:0,bz:1,t:"You try to build six people at once. It turns into a lecture. Thabo checks his phone."}
+ }
+};
+
+var S = { first:'', blind:'', log:[], buzz:2, week:1, act:0, adamGone:false, tamsynOpen:false, idea:false, zinhleBack:false, grow:'' };
+var pending=null;
+
+function show(id){
+  var a=document.querySelectorAll('.screen');
+  for(var i=0;i<a.length;i++) a[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function err(id,on){ document.getElementById(id).classList.toggle('on',on); }
+function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+
+(function fill(){
+  var a=document.getElementById('i-first'), b=document.getElementById('i-blind'), h='';
+  for(var i=0;i<SORDER.length;i++) h+='<option value="'+SORDER[i]+'">'+STYLES[SORDER[i]].name+'</option>';
+  a.innerHTML=h; b.innerHTML=h; b.selectedIndex=5;
+})();
+function goBrief(){
+  var f=document.getElementById('i-first').value, b=document.getElementById('i-blind').value;
+  if(f===b){ err('e-entry',true); return; }
+  err('e-entry',false); S.first=f; S.blind=b;
+  var c='';
+  for(var i=0;i<CORDER.length;i++){
+    var p=CAST[CORDER[i]];
+    c+='<div class="who" style="cursor:default"><div class="top"><div class="av" style="background:'+p.lit+'">'+p.name.charAt(0)+'</div>'+
+       '<div class="nm">'+p.name+'</div></div><div class="st">'+p.blurb+'</div></div>';
+  }
+  document.getElementById('cast').innerHTML=c;
+  show('s-brief');
+}
+function openVeil(){ document.getElementById('veil').classList.add('on'); }
+function closeVeil(){ document.getElementById('veil').classList.remove('on'); startGame(); }
+
+/* ---------- the loop ---------- */
+function startGame(){ S.week=1; S.act=0; renderTarget(); }
+function pips(el){
+  var h='';
+  for(var i=0;i<3;i++) h+='<div class="pip'+(i<S.act?' on':'')+'"></div>';
+  document.getElementById(el).innerHTML=h;
+}
+function boardLine(k){
+  var p=CAST[k], w=S.week;
+  if(k==='thabo') return p.mo>=3 ? 'Delivering now. Actually asks what is next.'
+    : p.mo>=1 ? 'One thing done, slowly. Still promising the rest.'
+    : w===1 ? 'Said he would have the running order by Sunday. It is Tuesday.'
+    : 'Four promises now. Nothing has arrived.';
+  if(k==='adam') return p.wa>=3 ? 'Still carrying a lot, but not on his own any more.'
+    : p.wa<=0 ? 'Hasn\u2019t replied to anything in two days.'
+    : w===1 ? 'Sent you the budget at 23:40. And the venue form. And the poster.'
+    : 'Doing everything. Saying almost nothing.';
+  if(k==='tamsyn') return S.idea ? 'Her idea is in the plan. She put it there herself.'
+    : S.tamsynOpen ? 'Told you her idea. The room still has not heard it.'
+    : 'Has not said a word in the group chat. Not once.';
+  if(k==='zinhle') return S.zinhleBack ? 'Replying again. Not committed to anything yet.'
+    : p.wa<=0 ? 'Last message: three weeks ago.'
+    : 'Read your last one. Did not reply.';
+  return '';
+}
+function renderTarget(){
+  document.getElementById('h-week').textContent='Week '+S.week+' · move '+(S.act+1)+' of 3';
+  pips('h-pips');
+  var h='';
+  for(var i=0;i<CORDER.length;i++){
+    var k=CORDER[i], p=CAST[k];
+    if(k==='adam' && S.adamGone) continue;
+    h+='<button class="who" onclick="pickTarget(\''+k+'\')">'+
+       '<div class="top"><div class="av" style="background:'+p.lit+'">'+p.name.charAt(0)+'</div>'+
+       '<div class="nm">'+p.name+'</div></div>'+
+       '<div class="st">'+boardLine(k)+'</div></button>';
+  }
+  var gl = S.week===1 ? 'Nine messages in the chat today. All nine are Adam.'
+         : S.week===2 ? 'Twelve days left. The chat has gone quiet again.'
+         : 'Six days. Nobody is saying what still is not done.';
+  h+='<button class="who" onclick="pickTarget(\'group\')">'+
+     '<div class="top"><div class="av" style="background:#c9ccd8">G</div>'+
+     '<div class="nm">The whole group</div></div><div class="st">'+gl+'</div></button>';
+  document.getElementById('targets').innerHTML=h;
+  show('s-target');
+}
+function pickTarget(k){
+  pending={target:k};
+  var sc=SCENES[k][S.week-1];
+  document.getElementById('h-week2').textContent='Week '+S.week+' · move '+(S.act+1)+' of 3';
+  pips('h-pips2');
+  document.getElementById('h-who').textContent = k==='group' ? 'The whole group' : CAST[k].name;
+  document.getElementById('scene-text').textContent=sc.scene;
+  var order=SORDER.slice();
+  for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+  var h='';
+  for(var m=0;m<order.length;m++){
+    var sid=order[m], st=STYLES[sid];
+    var tag = '<span class="tag" style="border:1.5px solid '+st.lit+'55;color:'+st.lit+'">'+st.name+'</span>';
+    h+='<button class="opt" onclick="act(\''+sid+'\')">\u201c'+esc(sc.opts[sid])+'\u201d<br>'+tag+'</button>';
+  }
+  document.getElementById('scene-opts').innerHTML=h;
+  show('s-scene');
+}
+function act(sid){
+  var tgt=pending.target, r=RESP[tgt][sid];
+  var repeat=false;
+  for(var i=0;i<S.log.length;i++) if(S.log[i].t===tgt && S.log[i].s===sid) repeat=true;
+  var mo=r.mo, wa=r.wa, bz=r.bz;
+  if(repeat){ mo=Math.round(mo*0.4); wa=wa>0?Math.round(wa*0.4):wa; bz=Math.round(bz*0.4); }
+
+  var before={};
+  for(var c=0;c<CORDER.length;c++) before[CORDER[c]]=CAST[CORDER[c]].mo+CAST[CORDER[c]].wa;
+
+  if(tgt==='group'){
+    for(var j=0;j<CORDER.length;j++){
+      var p=CAST[CORDER[j]];
+      if(CORDER[j]==='adam' && sid==='pacesetting') p.wa=clamp(p.wa-1,0,5);
+      p.mo=clamp(p.mo+mo,0,5); p.wa=clamp(p.wa+wa,0,5);
+    }
+    if(sid==='democratic' && S.tamsynOpen && !S.idea){ S.idea=true; bz+=3; }
+  } else {
+    var q=CAST[tgt];
+    q.mo=clamp(q.mo+mo,0,5); q.wa=clamp(q.wa+wa,0,5);
+    if(r.f==='open') S.tamsynOpen=true;
+    if(tgt==='zinhle') S.zinhleBack = (q.wa>=2);
+  }
+  S.buzz=clamp(S.buzz+bz,0,18);
+  S.log.push({t:tgt,s:sid,w:S.week});
+
+  var st=STYLES[sid];
+  document.body.style.setProperty('--world',st.bg);
+  document.body.classList.add('world');
+
+  var shifts='';
+  if(tgt==='group'){
+    for(var d=0;d<CORDER.length;d++){
+      var kk=CORDER[d];
+      if(kk==='adam'&&S.adamGone) continue;
+      shifts+=shiftRow(kk, CAST[kk].mo+CAST[kk].wa-before[kk]);
+    }
+  } else {
+    shifts=shiftRow(tgt, CAST[tgt].mo+CAST[tgt].wa-before[tgt]);
+  }
+  if(S.idea && sid==='democratic') shifts+='<div class="shift" style="margin-top:9px"><div class="n">Tamsyn</div><div class="v">Says her idea out loud, to the room, herself.</div></div>';
+
+  document.getElementById('resp-body').innerHTML=
+    '<div class="eyebrow" style="color:rgba(255,255,255,.62)">'+st.name+'</div>'+
+    '<div class="resp"><div class="l">What happened</div><div class="t">'+esc(r.t)+'</div></div>'+
+    (repeat?'<p class="sm" style="color:rgba(255,255,255,.75)">You have tried this on them before. It lands with less than it did the first time.</p>':'')+
+    shifts;
+  document.getElementById('r-btn').textContent = (S.act===2) ? 'End of week '+S.week : 'Next move';
+  show('s-resp');
+}
+var SHIFT = {
+  thabo:  { up:'More likely to actually do it.', down:'Even less likely to deliver.', flat:'Exactly where he was.' },
+  adam:   { up:'Feels less alone in it.',        down:'Closer to walking away.',      flat:'Still carrying all of it.' },
+  tamsyn: { up:'Closer to saying the thing.',    down:'Less likely to ever say it.',  flat:'Still says nothing.' },
+  zinhle: { up:'A bit closer to answering.',     down:'Further away than before.',    flat:'Still nothing.' }
+};
+function shiftRow(k,d){
+  var v = d>0 ? SHIFT[k].up : d<0 ? SHIFT[k].down : SHIFT[k].flat;
+  return '<div class="shift" style="margin-bottom:9px"><div class="n">'+CAST[k].name+'</div><div class="v">'+v+'</div></div>';
+}
+function afterResp(){
+  document.body.classList.remove('world');
+  S.act++;
+  if(S.act<3){ renderTarget(); return; }
+  weekEnd();
+}
+
+/* ---------- weekly board ---------- */
+function weekEnd(){
+  if(S.week===2 && CAST.adam.wa<=0 && !S.adamGone) S.adamGone=true;
+  document.getElementById('w-lab').textContent='End of week '+S.week;
+  document.getElementById('w-head').textContent = (S.adamGone && S.week===2) ? 'Adam is out.' : 'Where everyone is.';
+  var rows='';
+  for(var i=0;i<CORDER.length;i++){
+    var k=CORDER[i], p=CAST[k], gone=(k==='adam'&&S.adamGone);
+    rows+='<div class="brow"><div class="bnm">'+p.name+'</div>'+
+      '<div class="btr"><i style="width:'+(gone?0:((p.mo+p.wa)/10*100))+'%;background:'+(gone?'#555':p.lit)+'"></i></div>'+
+      '<div class="bst">'+(gone?'Gone':boardLine(k))+'</div></div>';
+  }
+  var days=[15,8,0][S.week-1];
+  document.getElementById('w-body').innerHTML=
+    '<div class="stat"><div><b>'+(S.buzz*14)+'</b><small>Tickets sold</small></div>'+
+      '<div><b>'+days+'</b><small>Days left</small></div></div>'+
+    '<div class="board">'+rows+'</div>'+
+    (S.adamGone&&S.week===2?'<p class="sm dim">He didn\u2019t announce it. He just stopped replying, and everything he was holding is now yours.</p>':'');
+  document.getElementById('w-btn').textContent = S.week===3 ? 'The 22nd' : 'Week '+(S.week+1);
+  show('s-week');
+}
+function nextWeek(){
+  if(S.week===3){ theNight(); return; }
+  S.week++; S.act=0; renderTarget();
+}
+
+/* ---------- the night ---------- */
+function theNight(){
+  var crowd=S.buzz*14 + (S.idea?40:0) + (S.zinhleBack?10:0);
+  var acts=[];
+  if(CAST.thabo.mo>=2) acts.push('Thabo');
+  if(!S.adamGone) acts.push('Adam');
+  if(S.tamsynOpen) acts.push('Tamsyn');
+  if(S.zinhleBack) acts.push('Zinhle');
+  var head = crowd<90 ? 'It was quiet.' : crowd>=170 ? 'The hall was full.' : 'It happened.';
+  var body='';
+  if(crowd<90) body+='<p>You got it on. The back three rows were empty and it finished twenty minutes early, but you got it on, which is more than most ideas manage.</p>';
+  else if(crowd>=170) body+='<p>People were standing at the back. Somebody filmed the whole second half. A teacher asked whether you\u2019d do it again next term.</p>';
+  else body+='<p>Enough people came that it felt like something. The middle sagged. But it happened, and it was yours.</p>';
+  body+='<div class="stat"><div><b>'+crowd+'</b><small>Through the door</small></div>'+
+        '<div><b>R'+(crowd*30)+'</b><small>Raised</small></div></div>';
+  body+='<p class="dim sm">On stage: '+(acts.length?acts.join(', '):'nobody from your original four')+'.</p>';
+  if(S.idea) body+='<div class="note"><p class="sm" style="margin:0">Tamsyn\u2019s idea was in it. It\u2019s the part people talked about on the way out.</p></div>';
+  document.getElementById('night-body').innerHTML='<h2>'+head+'</h2>'+body;
+  buildReport();
+  show('s-night');
+}
+
+/* ---------- report ---------- */
+function buildReport(){
+  var q=[];
+  q.push({n:'Thabo', c:CAST.thabo.lit, t: CAST.thabo.mo>=2
+    ? 'I kept saying I\u2019d do things. Nobody ever pinned me to a day before. That\u2019s the only reason it got done.'
+    : 'I said yes to everything, hey. I still feel bad. Nobody ever actually made me say when.' });
+  q.push({n:'Adam', c:CAST.adam.lit, t: S.adamGone
+    ? 'I was doing all of it. Nobody asked me once how I was going. So I stopped.'
+    : CAST.adam.wa>=3
+      ? 'Somebody finally asked how I was doing instead of what was left to do. That was the week it stopped being mine alone.'
+      : 'I got it done. I\u2019d rather not do it again.' });
+  q.push({n:'Tamsyn', c:CAST.tamsyn.lit, t: S.idea
+    ? 'I told you because you sat down and waited. Then you got the room to hear it from me, not from you. I\u2019d do this again.'
+    : S.tamsynOpen
+      ? 'I told you my idea. It never made it into the room. I don\u2019t really know what happened to it.'
+      : 'I had a thought about the whole thing in the first week. Nobody asked, so I left it.' });
+  q.push({n:'Zinhle', c:CAST.zinhle.lit, t: S.zinhleBack
+    ? 'You messaged me about something that had nothing to do with the showcase. That\u2019s why I answered.'
+    : 'Everyone wanted something. I already had enough people wanting something.' });
+
+  var html='';
+  for(var i=0;i<q.length;i++)
+    html+='<div class="quote" style="border-left-color:'+q[i].c+'"><div class="q">\u201c'+q[i].t+'\u201d</div><div class="a">'+q[i].n+'</div></div>';
+
+  var never=[], usedT={}, usedS={};
+  for(var j=0;j<S.log.length;j++){ usedT[S.log[j].t]=1; usedS[S.log[j].s]=1; }
+  for(var k=0;k<CORDER.length;k++) if(!usedT[CORDER[k]]) never.push('You never went to '+CAST[CORDER[k]].name+' once.');
+  if(!usedT.group) never.push('You never put anything to the group.');
+  for(var m=0;m<SORDER.length;m++) if(!usedS[SORDER[m]]) never.push('You never used '+STYLES[SORDER[m]].name+'.');
+
+  var firstCount=0, blindCount=0;
+  for(var n=0;n<S.log.length;n++){
+    if(S.log[n].s===S.first) firstCount++;
+    if(S.log[n].s===S.blind) blindCount++;
+  }
+  var blindTxt = blindCount
+    ? 'You reached for it '+blindCount+(blindCount===1?' time':' times')+' without being reminded it was yours.'
+    : 'Nine moves, and you did not use it once. It was on the screen every single time.';
+
+  document.getElementById('report-body').innerHTML=
+    '<h2>What they said afterwards.</h2>'+ html +
+    '<div class="pull">Nothing on those screens told you which style was which one of yours. Here is what you did anyway.</div>'+
+    '<div class="note"><h3>You go to '+STYLES[S.first].name+' first.</h3>'+
+      '<p class="sm dim" style="margin:0">You used it '+firstCount+' of your nine moves.</p></div>'+
+    '<div class="note"><h3>You said your blind spot was '+STYLES[S.blind].name+'.</h3>'+
+      '<p class="sm dim" style="margin:0">'+blindTxt+'</p></div>'+
+    (never.length?'<div class="note"><h3>What you never did</h3><p class="sm dim" style="margin:0">'+never.join('<br>')+'</p></div>':'');
+}
+
+/* ---------- growth ---------- */
+function buildGrowth(){
+  document.getElementById('growth-body').innerHTML=
+    '<h2>Nobody here worked for you.</h2>'+
+    '<p>You couldn\u2019t make Thabo do anything. You couldn\u2019t order Adam to rest, or make Tamsyn speak, or require Zinhle to come back.</p>'+
+    '<p class="dim">Everything that moved, moved because you picked the right thing to say to that person, in that week. That is the whole of leading with influence.</p>'+
+    '<div class="note"><p class="sm" style="margin:0">The one that would have cost you least to try, and that you used least: <b style="color:'+STYLES[S.blind].lit+'">'+STYLES[S.blind].name+'</b>.</p></div>'+
+    '<p style="margin-top:18px"><b>Next time I\u2019m leading something, I will...</b></p>';
+}
+function goFin(){
+  var t=document.getElementById('i-grow').value.trim();
+  if(t.length<15){ err('e-grow',true); return; }
+  err('e-grow',false); S.grow=t;
+  var crowd=S.buzz*14+(S.idea?40:0)+(S.zinhleBack?10:0);
+  document.getElementById('fin-body').innerHTML=
+    '<h2>That\u2019s you done.</h2>'+
+    '<div class="res" style="border-left-color:'+STYLES[S.blind].lit+'">'+
+      '<div class="lab">What you said you\u2019d do next time</div>'+
+      '<div class="nm" style="font-size:1.15rem;line-height:1.3;margin-bottom:0">Next time I\u2019m leading something, I will '+esc(S.grow)+'</div></div>'+
+    '<p class="dim">'+crowd+' people came. '+
+      (S.adamGone?'Adam walked. ':'Adam stayed. ')+
+      (S.idea?'Tamsyn\u2019s idea made it in. ':'Tamsyn\u2019s idea never made it into the room. ')+
+      (S.zinhleBack?'Zinhle came back.':'Zinhle never came back.')+'</p>';
+  show('s-fin');
+}
+
+var _show=show;
+show=function(id){ if(id==='s-growth') buildGrowth(); _show(id); };
+</script>
+</body>
+</html>
